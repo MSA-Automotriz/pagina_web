@@ -1,111 +1,110 @@
 @extends('layouts.app')
 @section('title', 'Nuestras Marcas Oficiales - MSA Automotriz')
+
 @section('styles')
-<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
-<link rel="stylesheet" href="{{ asset('css/body_marcas.css') }}?v=30">
+<link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=40">
+<link rel="stylesheet" href="{{ asset('css/body_marcas.css') }}?v=50">
 @endsection
 
 @section('content')
 
-{{-- BREADCRUMB --}}
-<nav class="page-breadcrumb">
-    <div class="page-breadcrumb__inner">
-        <a href="{{ route('home') }}">Inicio</a>
-        <span class="page-breadcrumb__separator">/</span>
-        <span class="page-breadcrumb__current">Marcas Oficiales</span>
-    </div>
-</nav>
+{{-- HERO ARQUITECTÓNICO DE MARCAS --}}
+<section class="mk-hero">
+    <div class="mk-hero__inner">
+        <div class="mk-hero__copy">
+            <nav class="mk-breadcrumb" aria-label="Ruta de navegación">
+                <a href="{{ route('home') }}">Inicio</a>
+                <span>/</span>
+                <span class="is-current">Marcas Oficiales</span>
+            </nav>
 
-{{-- SECCIÓN PRINCIPAL DE MARCAS --}}
-<section class="brands-section">
-    <div class="brands-container">
-        
-        {{-- Encabezado Principal con Diseño Dinámico --}}
-        <div class="brands-header">
-            <span class="brands-header__tag">
-                <span class="tag-dot"></span> Red Oficial de Concesionarios
-            </span>
-            <h1 class="brands-header__title">NUESTRAS MARCAS</h1>
-            <p class="brands-header__desc">
-                Representamos con orgullo a las marcas automotrices líderes del mercado. Encuentra vehículos 0 Km con garantía de fábrica, servicio técnico especializado y financiamiento a tu medida.
+            <span class="mk-hero__eyebrow">Portafolio Multimarca</span>
+            <h1 class="mk-hero__title">Nuestras Marcas Oficiales</h1>
+            <p class="mk-hero__desc">
+                Autos, SUVs, pick-ups, motocicletas y transporte pesado 0 Km con garantía directa de fábrica, talleres certificados y financiamiento a tu medida.
             </p>
-
-            {{-- Badges de Confianza Rápidos --}}
-            <div class="brands-header__pills">
-                <span class="header-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    Respaldo de Fábrica
-                </span>
-                <span class="header-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    Entrega Inmediata
-                </span>
-                <span class="header-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                    Crédito Vehicular
-                </span>
-            </div>
         </div>
 
-        {{-- Grilla de Marcas --}}
-        <div class="brands-grid">
-            @foreach ($marcas as $marca)
-            <a href="{{ route('marcas.show', $marca->slug) }}" class="brand-card">
-                
-                <div class="brand-card__media">
-                    @if($marca->imagen)
-                    @php $logoUrl = str_starts_with($marca->imagen, 'http') ? $marca->imagen : asset($marca->imagen); @endphp
-                    <img src="{{ $logoUrl }}" alt="Logo {{ $marca->nombre }}" class="brand-card__logo" loading="lazy">
-                    @endif
-                </div>
+        <div class="mk-hero__aside">
+            <a href="{{ route('seminuevos') }}" class="mk-hero__semi-card">
+                <span class="mk-hero__semi-tag">También disponible</span>
+                <strong class="mk-hero__semi-title">Seminuevos Certificados</strong>
+                <span class="mk-hero__semi-link">
+                    <span>Explorar seminuevos</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
 
-                <div class="brand-card__body">
-                    <h2 class="brand-card__name">{{ $marca->nombre }}</h2>
-                    <p class="brand-card__desc">{{ $marca->descripcion ?? 'Gama completa de vehículos nuevos con garantía directa de fábrica.' }}</p>
-                    
-                    <span class="brand-card__btn">
-                        <span>Ver modelos</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+{{-- CATÁLOGO DE MARCAS --}}
+<section class="mk-catalog">
+    <div class="mk-catalog__inner">
+        <div class="mk-grid">
+            @foreach($marcas as $marca)
+            @php
+                $logoUrl = null;
+                if ($marca->imagen) {
+                    if (str_starts_with($marca->imagen, 'http')) {
+                        $logoUrl = $marca->imagen;
+                    } elseif (file_exists(public_path($marca->imagen))) {
+                        $logoUrl = asset($marca->imagen);
+                    } else {
+                        $logoUrl = asset('storage/' . ltrim($marca->imagen, '/'));
+                    }
+                }
+                $count = (int) ($marca->modelos_count ?? 0);
+            @endphp
+            <a href="{{ route('marcas.show', $marca->slug) }}" class="mk-card">
+                <div class="mk-card__stage">
+                    <span class="mk-card__count">
+                        {{ $count > 0 ? $count . ' ' . ($count === 1 ? 'modelo' : 'modelos') : 'Catálogo oficial' }}
                     </span>
+
+                    <div class="mk-card__logo-wrap">
+                        @if($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="Logo {{ $marca->nombre }}" class="mk-card__logo" loading="lazy" decoding="async">
+                        @else
+                        <span class="mk-card__fallback">{{ $marca->nombre }}</span>
+                        @endif
+                    </div>
                 </div>
 
+                <div class="mk-card__body">
+                    <h2 class="mk-card__name">{{ $marca->nombre }}</h2>
+                    <p class="mk-card__desc">{{ $marca->descripcion ?? 'Gama completa de vehículos nuevos con garantía oficial de fábrica.' }}</p>
+                    <div class="mk-card__footer">
+                        <span class="mk-card__cta">
+                            <span>Ver catálogo</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                </div>
             </a>
             @endforeach
         </div>
+    </div>
+</section>
 
-        {{-- Strip de Garantía y Beneficios --}}
-        <div class="brands-trust-strip">
-            <div class="trust-pill">
-                <div class="trust-pill__icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <div>
-                    <strong>Garantía de Fábrica</strong>
-                    <span>Respaldo y soporte de cada fabricante</span>
-                </div>
-            </div>
-
-            <div class="trust-pill">
-                <div class="trust-pill__icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
-                <div>
-                    <strong>Servicio Técnico Autorizado</strong>
-                    <span>Mantenimiento con repuestos genuinos</span>
-                </div>
-            </div>
-
-            <div class="trust-pill">
-                <div class="trust-pill__icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                </div>
-                <div>
-                    <strong>Financiamiento Directo</strong>
-                    <span>Planes y créditos vehiculares a tu medida</span>
-                </div>
-            </div>
+{{-- RESPALDO MSA --}}
+<section class="mk-pillars">
+    <div class="mk-pillars__inner">
+        <div class="mk-pillar">
+            <span class="mk-pillar__num">01</span>
+            <h3 class="mk-pillar__title">Garantía Oficial de Fábrica</h3>
+            <p class="mk-pillar__desc">Todas nuestras unidades 0 Km cuentan con respaldo directo del fabricante y documentación en regla.</p>
         </div>
-
+        <div class="mk-pillar">
+            <span class="mk-pillar__num">02</span>
+            <h3 class="mk-pillar__title">Financiamiento &amp; Parte de Pago</h3>
+            <p class="mk-pillar__desc">Evaluación crediticia rápida con los principales bancos y tasación profesional de tu vehículo actual.</p>
+        </div>
+        <div class="mk-pillar">
+            <span class="mk-pillar__num">03</span>
+            <h3 class="mk-pillar__title">Posventa y Repuestos Genuinos</h3>
+            <p class="mk-pillar__desc">Talleres homologados, técnicos certificados y stock permanente de repuestos originales.</p>
+        </div>
     </div>
 </section>
 

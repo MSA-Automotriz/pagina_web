@@ -27,7 +27,7 @@ class ContactoController extends Controller
         // Auto-detectar categoría de vehículo
         $categoria = $request->input('categoria_vehiculo');
         if (!$categoria) {
-            $marcaSlug = strtolower(trim($request->input('marca', '')));
+            $marcaSlug = str_replace('_', '-', strtolower(trim($request->input('marca', ''))));
             $asunto = strtolower(trim($request->input('asunto', '')));
 
             if ($marcaSlug === 'honda-motos' || str_contains($asunto, 'moto')) {

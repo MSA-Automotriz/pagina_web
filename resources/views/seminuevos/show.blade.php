@@ -2,8 +2,8 @@
 @section('title', $seminuevo->nombre . ' - Seminuevo Garantizado MSA Automotriz')
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
-<link rel="stylesheet" href="{{ asset('css/seminuevo_detalle.css') }}?v=30">
+<link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=40">
+<link rel="stylesheet" href="{{ asset('css/seminuevo_detalle.css') }}?v=45">
 @endsection
 
 @section('content')

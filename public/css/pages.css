@@ -1,106 +1,111 @@
 /* ==========================================================================
-   MSA AUTOMOTRIZ — ESTILOS COMPARTIDOS DE PÁGINAS (ESTILO MITSUI)
+   MSA AUTOMOTRIZ — ESTILOS COMPARTIDOS DE PÁGINAS INTERNAS
    ========================================================================== */
 
-/* ── Hero de Página ── */
 .page-hero {
     position: relative;
-    height: clamp(380px, 52vh, 560px);
+    height: clamp(320px, 44vh, 470px);
     background-size: cover;
-    background-position: center 25%;
-    background-color: var(--color-black);
+    background-position: center 30%;
+    background-color: var(--bg-dark);
     display: flex;
     align-items: flex-end;
     overflow: hidden;
-    border-bottom: 4px solid var(--color-primary);
 }
 
 .page-hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.3) 0%,
-        rgba(17, 17, 17, 0.88) 100%
-    );
+    background: linear-gradient(180deg, rgba(12, 12, 14, 0.2) 0%, rgba(12, 12, 14, 0.84) 100%);
 }
 
 .page-hero__content {
     position: relative;
     z-index: 2;
-    padding: 0 32px 40px;
-    color: var(--color-white);
-    max-width: 1400px;
+    padding: 0 28px 48px;
+    color: #ffffff;
+    max-width: var(--container);
     width: 100%;
     margin: 0 auto;
 }
 
 .page-hero__badge {
     display: inline-block;
-    background: var(--color-primary);
-    color: var(--color-white);
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 4px 14px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 12px;
-    box-shadow: var(--shadow-red);
+    color: #ff6b84;
+    margin-bottom: 10px;
 }
 
 .page-hero__title {
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-    margin-bottom: 8px;
-    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    margin-bottom: 12px;
+    color: #ffffff;
 }
 
 .page-hero__sub {
-    font-size: 1.05rem;
-    color: var(--color-gray-300);
-    max-width: 620px;
-    line-height: 1.5;
+    font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 600px;
+    line-height: 1.55;
 }
 
-/* ── Breadcrumb ── */
 .page-breadcrumb {
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-200);
-    padding: 12px 32px;
-    font-size: 0.84rem;
-    color: var(--color-gray-600);
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-breadcrumb__inner {
+    max-width: var(--container);
+    width: 100%;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    max-width: 100%;
-    font-weight: 600;
 }
 
-.page-breadcrumb a {
-    color: var(--color-black);
+.page-breadcrumb a { color: var(--ink-soft); font-weight: 500; }
+.page-breadcrumb a:hover { color: var(--color-primary); }
+.page-breadcrumb__separator { color: #c4c6cd; }
+.page-breadcrumb__current { color: var(--ink); font-weight: 600; }
+
+.alert-box {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
-.page-breadcrumb a:hover {
-    color: var(--color-primary);
+.alert-box--success {
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    color: #166534;
 }
 
-.page-breadcrumb span {
-    color: var(--color-gray-400);
+.alert-box--error {
+    background: #fef2f2;
+    border-left: 3px solid var(--color-primary);
+    color: #991b1b;
 }
+
+.alert-box__list { margin: 0; padding-left: 18px; }
 
 @media (max-width: 768px) {
-    .page-hero {
-        height: clamp(300px, 42vh, 380px);
-    }
-    .page-hero__content {
-        padding: 0 20px 24px;
-    }
-    .page-breadcrumb {
-        padding: 10px 20px;
-    }
+    .page-hero { height: clamp(270px, 38vh, 340px); }
+    .page-hero__content { padding: 0 20px 30px; }
+    .page-breadcrumb { padding: 12px 20px; }
 }

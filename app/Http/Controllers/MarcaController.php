@@ -8,7 +8,11 @@ class MarcaController extends Controller
 {
     public function index()
     {
-        $marcas = Marca::where('activo', true)->orderBy('orden')->get();
+        $marcas = Marca::where('activo', true)
+            ->withCount(['modelos' => fn ($q) => $q->where('activo', true)])
+            ->orderBy('orden')
+            ->get();
+
         return view('marcas.index', compact('marcas'));
     }
 

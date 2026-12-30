@@ -1,198 +1,279 @@
 /* ==========================================================================
-   MSA AUTOMOTRIZ — PÁGINA DE MARCA Y MODELOS (100% BLANCO PURO)
+   MSA AUTOMOTRIZ — CATÁLOGO POR MARCA (/marcas/{slug})
    ========================================================================== */
 
-.models-section {
-    padding: 36px 0 80px;
-    background: #ffffff;
+/* ── 1. Hero Arquitectónico de Marca ── */
+.brand-hero {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #0f223d 100%);
+    color: #ffffff;
+    padding: 30px 0 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
 }
 
-.models-container {
-    max-width: 1400px;
+.brand-hero__inner {
+    max-width: var(--container);
     margin: 0 auto;
-    padding: 0 32px;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 36px;
 }
 
-/* ── 1. ENCABEZADO DE LA MARCA ── */
-.marca-header {
+.brand-breadcrumb {
     display: flex;
     align-items: center;
-    gap: 28px;
-    background: #ffffff;
-    border: 1px solid var(--color-border, #e5e7eb);
-    border-top: 3.5px solid var(--color-primary, #d90429);
-    border-radius: 16px;
-    padding: 26px 32px;
-    margin-bottom: 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-
-/* Logo de la Marca en Blanco Puro */
-.marca-header__logo-wrap {
-    width: 120px;
-    height: 84px;
-    background: #ffffff;
-    border: 1px solid #e9ecef;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-}
-
-.marca-header__logo {
-    max-height: 62px;
-    max-width: 104px;
-    object-fit: contain;
-    background: #ffffff;
-}
-
-.marca-header__info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.marca-header__tags {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
     flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 14px;
 }
 
-.marca-header__tag {
+.brand-breadcrumb a:hover { color: #ffffff; }
+.brand-breadcrumb .is-current { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
+
+.brand-hero__eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    font-family: var(--font-display);
     font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff6b81;
+    margin-bottom: 8px;
+}
+
+.brand-hero__eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.brand-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
     font-weight: 800;
-    text-transform: uppercase;
-    color: var(--color-primary, #d90429);
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    padding: 4px 14px;
-    border-radius: 20px;
-    letter-spacing: 0.06em;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: 10px;
 }
 
-.tag-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--color-primary, #d90429);
-    border-radius: 50%;
-    box-shadow: 0 0 6px var(--color-primary, #d90429);
-}
-
-.marca-header__title {
-    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-    font-weight: 900;
-    text-transform: uppercase;
-    color: var(--color-black, #111111);
-    margin: 0 0 6px 0;
-    letter-spacing: -0.01em;
-}
-
-.marca-header__desc {
+.brand-hero__desc {
     font-size: 0.95rem;
-    color: var(--color-text-secondary, #4a4a4a);
-    line-height: 1.55;
-    margin: 0;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.76);
+    max-width: 540px;
+    margin-bottom: 20px;
 }
 
-/* ── 2. PESTAÑAS DE FILTRO POR CATEGORÍA ── */
+.brand-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.brand-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.22s var(--ease);
+}
+
+.brand-hero__btn--primary {
+    background: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(207, 17, 44, 0.32);
+}
+
+.brand-hero__btn--primary:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.brand-hero__btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.brand-hero__btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Logo transparente de la marca flotando sobre foco luminoso */
+.brand-hero__showcase {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 24px 32px;
+}
+
+.brand-hero__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse 62% 68% at 50% 50%,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(235, 242, 252, 0.65) 42%,
+        rgba(10, 22, 40, 0) 74%
+    );
+    pointer-events: none;
+}
+
+.brand-hero__emblem {
+    position: relative;
+    z-index: 2;
+    max-width: 300px;
+    max-height: 155px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(10, 22, 40, 0.22));
+}
+
+/* ── 2. Catálogo de Modelos ── */
+.marca-catalog {
+    background: #f5f7fb;
+    padding: 40px 0 64px;
+}
+
+.marca-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
 .marca-tabs {
     display: flex;
-    gap: 10px;
+    align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    gap: 8px;
+    margin-bottom: 26px;
 }
 
 .marca-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 18px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
     background: #ffffff;
-    border: 1px solid var(--color-border, #e5e7eb);
-    border-radius: 30px;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
     font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--color-text-main, #111111);
+    font-weight: 600;
     cursor: pointer;
-    transition: all var(--transition-fast, 0.18s ease);
+    white-space: nowrap;
+    transition: all 0.2s var(--ease);
 }
 
 .marca-tab:hover {
-    border-color: var(--color-primary, #d90429);
-    color: var(--color-primary, #d90429);
+    border-color: var(--bg-dark);
+    color: var(--ink);
 }
 
 .marca-tab.active {
-    background: var(--color-primary, #d90429);
+    background: var(--bg-dark);
+    border-color: var(--bg-dark);
     color: #ffffff;
-    border-color: var(--color-primary, #d90429);
-    box-shadow: 0 4px 12px rgba(217, 4, 41, 0.35);
+    box-shadow: 0 8px 18px rgba(10, 22, 40, 0.16);
 }
 
-.fade-in-card {
-    animation: fadeIn 0.35s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── 3. GRILLA DE MODELOS ── */
 .models-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .model-card {
-    background: #ffffff;
-    border: 1px solid var(--color-border, #e5e7eb);
-    border-top: 3.5px solid var(--color-primary, #d90429);
-    border-radius: 16px;
-    overflow: hidden;
+    position: relative;
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    transition: all var(--transition-base, 0.28s ease);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(10, 22, 40, 0.05);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.22s ease;
 }
 
-.model-card:hover {
-    border-color: rgba(217, 4, 41, 0.4);
-    border-top-color: var(--color-primary, #d90429);
-    box-shadow: 0 14px 34px rgba(217, 4, 41, 0.12);
-    transform: translateY(-6px);
+.model-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transition: transform 0.28s var(--ease);
+}
+
+.model-card:hover,
+.model-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: rgba(10, 22, 40, 0.2);
+    box-shadow: 0 22px 44px rgba(10, 22, 40, 0.11);
+    outline: none;
+}
+
+.model-card:hover::after,
+.model-card:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.model-card__stage {
+    position: relative;
+    background: #ffffff;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.model-card__type {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
 }
 
 .model-card__media {
-    position: relative;
-    width: 100%;
-    height: 190px;
-    background: #ffffff;
-    border-bottom: 1px solid #e9ecef;
+    height: 175px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 6px;
 }
 
 .model-card__img {
-    width: 100%;
-    height: 100%;
+    max-width: 96%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    background: #ffffff;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.35s var(--ease);
 }
 
 .model-card:hover .model-card__img {
@@ -200,142 +281,268 @@
 }
 
 .model-card__placeholder {
-    color: #9ca3af;
-}
-
-.model-card__badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #111111;
-    color: #ffffff;
-    font-size: 0.68rem;
+    font-family: var(--font-display);
     font-weight: 700;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 4px;
-    border-left: 2px solid var(--color-primary, #d90429);
+    color: var(--ink-muted);
 }
 
 .model-card__body {
-    padding: 22px 20px 20px;
     display: flex;
     flex-direction: column;
     flex: 1;
+    padding: 16px 18px 16px;
 }
 
 .model-card__name {
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: var(--color-black, #111111);
-    margin: 0 0 6px 0;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
 }
 
 .model-card__desc {
-    font-size: 0.86rem;
-    color: var(--color-text-secondary, #4a4a4a);
-    line-height: 1.5;
-    margin: 0 0 16px 0;
-    flex: 1;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.model-card__price-box {
-    background: #ffffff;
-    border: 1px solid #e9ecef;
-    border-radius: 6px;
-    padding: 8px 12px;
-    margin-bottom: 16px;
+.model-card__pricing {
+    margin-top: auto;
+    margin-bottom: 12px;
 }
 
 .model-card__price-label {
     display: block;
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    color: var(--color-text-muted, #737373);
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
 }
 
-.model-card__price-row {
+.model-card__price-values {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 6px;
+    font-variant-numeric: tabular-nums;
 }
 
-.model-card__price {
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: var(--color-primary, #d90429);
+.model-card__price-main {
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: var(--ink);
 }
 
-.model-card__price-usd {
-    font-size: 0.82rem;
-    color: var(--color-text-muted, #737373);
-    font-weight: 600;
+.model-card__price-alt {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
 }
 
-.model-card__btn {
+.model-card__price-ask {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.model-card__footer {
+    padding-top: 11px;
+    border-top: 1px solid var(--line);
+}
+
+.model-card__cta {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--color-primary, #d90429);
-    color: #ffffff;
+    width: 100%;
+    font-family: var(--font-display);
     font-size: 0.84rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 10px 16px;
-    border-radius: var(--radius-sm, 6px);
-    box-shadow: 0 4px 14px rgba(217, 4, 41, 0.3);
-    transition: all var(--transition-fast, 0.18s ease);
-    min-height: 42px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: color 0.2s ease;
 }
 
-.model-card:hover .model-card__btn {
-    background: var(--color-primary-hover, #b90222);
-    box-shadow: 0 6px 20px rgba(217, 4, 41, 0.45);
-    transform: translateY(-1px);
+.model-card__cta svg {
+    color: var(--color-primary);
+    transition: transform 0.22s var(--ease);
 }
 
-.model-card__btn svg {
-    transition: transform 0.2s ease;
+.model-card:hover .model-card__cta {
+    color: var(--color-primary);
 }
 
-.model-card:hover .model-card__btn svg {
+.model-card:hover .model-card__cta svg {
     transform: translateX(4px);
 }
 
 .models-empty {
     grid-column: 1 / -1;
     text-align: center;
-    color: var(--color-text-muted, #737373);
-    padding: 48px 0;
-    font-size: 0.95rem;
+    padding: 56px 24px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--ink-soft);
 }
 
-/* ── 4. RESPONSIVE DESIGN ── */
-@media (max-width: 768px) {
-    .models-section {
-        padding: 24px 0 60px;
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .models-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .brand-hero__inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .models-container {
-        padding: 0 16px;
-    }
-
-    .marca-header {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px 16px;
-        gap: 16px;
-    }
-
-    .marca-header__info {
-        align-items: center;
+    .brand-hero__vehicle {
+        max-height: 200px;
     }
 
     .models-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .brand-hero {
+        padding: 20px 0 26px;
+    }
+
+    .brand-hero__inner,
+    .marca-container {
+        padding: 0 14px;
+    }
+
+    .brand-hero__title {
+        font-size: 1.7rem;
+    }
+
+    .brand-hero__desc {
+        font-size: 0.86rem;
+        margin-bottom: 14px;
+    }
+
+    .brand-hero__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .brand-hero__btn {
+        padding: 10px 8px;
+        font-size: 0.78rem;
+    }
+
+    .brand-hero__showcase {
+        min-height: 150px;
+        padding: 12px 16px;
+    }
+
+    .brand-hero__emblem {
+        max-width: 210px;
+        max-height: 105px;
+    }
+
+    .marca-catalog {
+        padding: 24px 0 36px;
+    }
+
+    .marca-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin-bottom: 16px;
+        scrollbar-width: none;
+    }
+
+    .marca-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .marca-tab {
+        padding: 6px 13px;
+        font-size: 0.78rem;
+        flex-shrink: 0;
+    }
+
+    .models-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .model-card {
+        border-radius: 11px;
+    }
+
+    .model-card__stage {
+        padding: 10px 8px 8px;
+    }
+
+    .model-card__type {
+        top: 7px;
+        right: 7px;
+        font-size: 0.58rem;
+        padding: 2px 7px;
+    }
+
+    .model-card__media {
+        height: 110px;
+        padding: 2px;
+    }
+
+    .model-card__body {
+        padding: 11px 11px 12px;
+    }
+
+    .model-card__name {
+        font-size: 0.94rem;
+        margin-bottom: 4px;
+    }
+
+    .model-card__desc {
+        display: none;
+    }
+
+    .model-card__pricing {
+        margin-bottom: 8px;
+    }
+
+    .model-card__price-main {
+        font-size: 0.94rem;
+    }
+
+    .model-card__price-alt {
+        font-size: 0.68rem;
+    }
+
+    .model-card__price-ask {
+        font-size: 0.8rem;
+    }
+
+    .model-card__footer {
+        padding-top: 8px;
+    }
+
+    .model-card__cta {
+        font-size: 0.76rem;
     }
 }

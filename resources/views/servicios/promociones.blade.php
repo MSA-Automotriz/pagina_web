@@ -2,37 +2,60 @@
 @section('title', 'Promociones & Ruleta de Premios - Posventa MSA Automotriz')
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
-<link rel="stylesheet" href="{{ asset('css/promociones.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=40">
+<link rel="stylesheet" href="{{ asset('css/promociones.css') }}?v=21">
 @endsection
 
 @section('content')
 
-{{-- HERO HEADER CORPORATIVO --}}
-<div class="promo-hero" style="background-image: linear-gradient(rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0.88)), url('{{ asset('img/posventa/baner.jfif') }}');">
+@php
+    $promoBannerImg = null;
+    if (isset($servicio) && $servicio->imagen) {
+        if (str_starts_with($servicio->imagen, 'http')) {
+            $promoBannerImg = $servicio->imagen;
+        } elseif (file_exists(public_path($servicio->imagen))) {
+            $promoBannerImg = asset($servicio->imagen);
+        } else {
+            $promoBannerImg = asset('storage/' . ltrim($servicio->imagen, '/'));
+        }
+    } elseif (file_exists(public_path('img/posventa/promociones.jpeg'))) {
+        $promoBannerImg = asset('img/posventa/promociones.jpeg');
+    }
+@endphp
+
+{{-- HERO EDITORIAL DE PROMOCIONES --}}
+<section class="promo-hero">
     <div class="promo-hero__inner">
-        <span class="promo-hero__badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            CLUB POSVENTA MSA
-        </span>
-        <h1 class="promo-hero__title">Promociones &amp; Ruleta de Premios</h1>
-        <p class="promo-hero__desc">
-            Participa en nuestras dinámicas oficiales de taller, demuestra tus conocimientos y gana descuentos, mantenimientos y premios exclusivos para tu vehículo.
-        </p>
-    </div>
-</div>
+        <div class="promo-hero__copy">
+            <nav class="promo-breadcrumb" aria-label="Ruta de navegación">
+                <a href="{{ route('home') }}">Inicio</a>
+                <span>/</span>
+                <a href="{{ route('servicios') }}">Posventa</a>
+                <span>/</span>
+                <span class="is-current">Promociones</span>
+            </nav>
 
-{{-- BREADCRUMB --}}
-<nav class="page-breadcrumb">
-    <div class="page-breadcrumb__inner">
-        <a href="{{ route('home') }}">Inicio</a>
-        <span class="page-breadcrumb__separator">/</span>
-        <a href="{{ route('servicios') }}">Posventa</a>
-        <span class="page-breadcrumb__separator">/</span>
-        <span class="page-breadcrumb__current">Promociones</span>
-    </div>
-</nav>
+            <span class="promo-hero__badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Club Posventa MSA
+            </span>
+            <h1 class="promo-hero__title">Promociones &amp; Ruleta de Premios</h1>
+            <p class="promo-hero__desc">
+                Participa en nuestras dinámicas oficiales de taller, demuestra tus conocimientos y gana descuentos, mantenimientos y premios exclusivos para tu vehículo.
+            </p>
+        </div>
 
+        @if($promoBannerImg)
+        <div class="promo-hero__media">
+            <div class="promo-hero__frame">
+                <img src="{{ $promoBannerImg }}" alt="Promociones Posventa MSA Automotriz" class="promo-hero__img" decoding="async">
+            </div>
+        </div>
+        @endif
+    </div>
+</section>
+
+<div class="promocion-shell">
 <div class="promocion-wrap">
 
     {{-- ALERTAS DE SESIÓN --}}
@@ -463,6 +486,7 @@
 
     @endif
 
+</div>
 </div>
 
 @endsection

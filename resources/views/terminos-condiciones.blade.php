@@ -2,8 +2,8 @@
 @section('title', 'Términos y Condiciones - MSA Automotriz')
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
-<link rel="stylesheet" href="{{ asset('css/terminos.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=40">
+<link rel="stylesheet" href="{{ asset('css/terminos.css') }}?v=20">
 @endsection
 
 @section('content')

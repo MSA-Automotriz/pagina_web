@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('img/favicon.png'))
             ->sidebarCollapsibleOnDesktop()
             ->colors([
-                'primary' => Color::hex('#d90429'),
+                'primary' => Color::hex('#cf112c'),
                 'gray'    => Color::Slate,
             ])
             ->renderHook(

@@ -1,266 +1,227 @@
-/*
-Estilos para Libro de Reclamaciones
-*/
+/* ==========================================================================
+   MSA AUTOMOTRIZ — LIBRO DE RECLAMACIONES (DOCUMENTO OFICIAL LIMPIO)
+   ========================================================================== */
 
 .lr-page-main {
-    min-height: 60vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 40px 16px;
+    background: var(--bg-stone);
+    padding: 48px 20px 80px;
 }
 
 .lr-page-wrapper {
-    width: 100%;
-    max-width: 780px;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .libro-reclamaciones-container {
-    background: #ededed;
-    padding: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    border: 1px solid var(--color-border-light);
+    border-top: 4px solid var(--bg-dark);
+    padding: 40px 42px;
+    box-shadow: var(--shadow-soft);
 }
 
-/* ---- Cabecera de empresa ---- */
 .lr-company-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 24px;
-    background: #fff;
-    border-radius: 12px 12px 0 0;
-    padding: 20px 28px;
-    border-bottom: 2px solid #e3e8ee;
     flex-wrap: wrap;
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-border-light);
 }
 
 .lr-company-logo img {
-    max-height: 56px;
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
 }
 
-.lr-col-doc {
-    max-width: 200px;
-}
 .lr-company-info {
     flex: 1;
-    font-size: 0.97rem;
-    color: #444;
-    line-height: 1.6;
-}
-.lr-titulo-header {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #1a3a5c;
-    text-align: right;
-    flex: 1;
-    white-space: nowrap;
+    min-width: 210px;
+    font-size: 0.86rem;
+    color: var(--color-ink-secondary);
+    line-height: 1.55;
 }
 
-/* ---- Intro legal y fecha ---- */
-.lr-legal-intro {
-    background: #fff;
-    padding: 14px 28px;
+.lr-company-info strong {
+    color: var(--color-ink);
     font-size: 0.96rem;
-    color: #444;
-    border-bottom: 1px solid #e3e8ee;
 }
+
+.lr-titulo-header {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    padding: 10px 18px;
+    background: var(--bg-stone);
+    border-left: 3px solid var(--color-primary);
+}
+
+.lr-legal-intro {
+    background: var(--bg-stone);
+    border-left: 3px solid var(--color-ink);
+    padding: 14px 18px;
+    font-size: 0.86rem;
+    color: var(--color-ink-secondary);
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+
 .lr-fecha {
-    background: #fff;
-    padding: 10px 28px 16px;
-    font-size: 0.93rem;
-    color: #666;
-    text-transform: capitalize;
-    border-bottom: 2px solid #e3e8ee;
-    margin-bottom: 0;
-}
-
-/* ---- Formulario ---- */
-.libro-reclamaciones-form {
-    background: #fff;
-    padding: 28px 32px 36px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-/* ---- Títulos de sección ---- */
-.lr-section-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #1a3a5c;
-    margin: 0 0 6px 0;
-    padding-top: 4px;
-}
-.lr-subsection-title {
-    font-size: 1rem;
-    font-weight: 500;
-    color: #555;
-    margin: 0 0 14px 0;
-}
-
-/* ---- Grupos de campo ---- */
-.lr-form-group {
-    margin-bottom: 18px;
-}
-.lr-label-text {
-    display: block;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #333;
-    margin-bottom: 7px;
+    color: var(--color-ink-muted);
+    margin-bottom: 24px;
+    text-align: right;
+    text-transform: capitalize;
 }
 
-/* ---- Filas ---- */
+.lr-section-title {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.lr-subsection-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    margin-bottom: 14px;
+}
+
 .lr-row {
     display: flex;
-    flex-wrap: wrap;
     gap: 14px;
     margin-bottom: 14px;
-    align-items: flex-start;
-}
-.lr-col {
-    flex: 1 1 200px;
-    min-width: 160px;
-}
-.lr-col-auto {
-    flex: 0 0 auto;
+    flex-wrap: wrap;
 }
 
-/* ---- Inputs y selects ---- */
+.lr-col { flex: 1; min-width: 180px; }
+.lr-col-auto { flex: 0 0 auto; }
+.lr-col-doc { width: 150px; min-width: 130px; }
+.lr-form-group { margin-bottom: 16px; }
+
+.lr-label-text {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 6px;
+}
+
 .lr-input,
 .lr-select {
     width: 100%;
-    padding: 14px 18px;
-    border-radius: 36px;
-    border: 1.5px solid #d1dbe8;
-    background: #f7fafd;
-    font-size: 1rem;
-    color: #2d3a4b;
+    padding: 11px 14px;
+    background: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: var(--radius-xs);
+    color: var(--color-ink);
+    font-size: 0.9rem;
     outline: none;
-    transition: box-shadow 0.2s, border 0.2s;
-    box-shadow: 0 1px 4px rgba(44,62,80,0.04);
-    box-sizing: border-box;
+    transition: border-color var(--transition-fast);
 }
+
 .lr-input:focus,
-.lr-select:focus {
-    box-shadow: 0 0 0 2px #b3d4fc;
-    border-color: #b3d4fc;
-    background: #fff;
-}
-textarea.lr-input {
-    border-radius: 14px;
-    min-height: 90px;
-}
+.lr-select:focus { border-color: var(--color-ink); }
 
-/* ---- Radio buttons ---- */
-.lr-radios-group {
-    display: flex;
-    gap: 28px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.lr-radio-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 1rem;
-    color: #333;
-    cursor: pointer;
-}
-.lr-radio-label input[type="radio"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #1a3a5c;
-}
-
-/* ---- Checkbox ---- */
-.lr-checkbox-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1a3a5c;
-    cursor: pointer;
-}
-.lr-checkbox-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #1a3a5c;
-}
-
-/* ---- Texto aclaratorio ---- */
 .lr-hint {
-    font-size: 0.88rem;
-    color: #888;
-    margin: -4px 0 16px 0;
-    padding-left: 4px;
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    margin-top: -6px;
+    margin-bottom: 12px;
 }
 
-/* ---- Divider ---- */
 .lr-divider {
     border: none;
-    border-top: 1.5px solid #e3e8ee;
-    margin: 28px 0 24px;
+    border-top: 1px solid var(--color-border-light);
+    margin: 26px 0;
 }
 
-/* ---- Textos legales ---- */
-.lr-legal-block {
-    background: #eaf3fb;
-    border-left: 4px solid #2471a3;
-    border-radius: 6px;
-    padding: 16px 20px;
-    margin-bottom: 24px;
-}
-.lr-legal-block p {
-    font-size: 0.91rem;
-    color: #1a3a5c;
-    margin: 0 0 10px 0;
-    line-height: 1.6;
-}
-.lr-legal-block p:last-child {
-    margin-bottom: 0;
-}
+.lr-radios-group { display: flex; gap: 20px; flex-wrap: wrap; }
 
-/* ---- reCAPTCHA ---- */
-.lr-recaptcha-wrap {
-    margin-bottom: 20px;
-}
-
-/* ---- Botón Enviar ---- */
-.lr-btn-enviar {
-    background: #1a3a5c;
-    color: #fff;
-    border: none;
-    border-radius: 36px;
-    padding: 14px 48px;
-    font-size: 1.05rem;
+.lr-radio-label,
+.lr-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
     font-weight: 600;
+    color: var(--color-ink);
     cursor: pointer;
-    letter-spacing: 0.5px;
-    transition: background 0.2s, transform 0.1s;
-}
-.lr-btn-enviar:hover {
-    background: #2471a3;
-    transform: translateY(-1px);
 }
 
-/* ---- Encabezados antiguos (compatibilidad) ---- */
-.libro-reclamaciones-header { margin-bottom: 30px; color: #444; }
-.libro-reclamaciones-section-title {
-    font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; color: #444;
+.lr-radio-label input,
+.lr-checkbox-label input {
+    accent-color: var(--color-primary);
+    width: 16px;
+    height: 16px;
 }
 
-/* ---- Responsive ---- */
+.lr-legal-block {
+    background: var(--bg-stone);
+    border: 1px solid var(--color-border-light);
+    padding: 18px 20px;
+    font-size: 0.82rem;
+    color: var(--color-ink-secondary);
+    line-height: 1.62;
+    margin-bottom: 18px;
+}
+
+.lr-legal-block p + p { margin-top: 10px; }
+.lr-legal-block strong { color: var(--color-ink); }
+.lr-recaptcha-wrap { margin-top: 12px; }
+
+.lr-btn-enviar {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-xs);
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding: 14px 38px;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.lr-btn-enviar:hover { background: var(--color-primary-hover); }
+
+.alert-box {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: var(--radius-xs);
+}
+
+.alert-box--success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 3px solid #16a34a;
+    color: #166534;
+}
+
+.alert-box--error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid var(--color-primary);
+    color: #991b1b;
+}
+
+.alert-box__list { margin: 0; padding-left: 18px; }
+
 @media (max-width: 680px) {
-    .lr-company-header { flex-direction: column; align-items: flex-start; }
-    .lr-titulo-header { text-align: left; }
-    .libro-reclamaciones-form { padding: 18px 16px 28px; }
-    .lr-row { flex-direction: column; gap: 10px; }
-    .lr-col { min-width: unset; }
-    .lr-radios-group { gap: 16px; }
+    .libro-reclamaciones-container { padding: 26px 18px; }
+    .lr-col-doc { width: 100%; }
+    .lr-btn-enviar { width: 100%; }
 }
