@@ -3,7 +3,7 @@
 
 @section('styles')
 <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=40">
-<link rel="stylesheet" href="{{ asset('css/promociones.css') }}?v=21">
+<link rel="stylesheet" href="{{ asset('css/promociones.css') }}?v=25">
 @endsection
 
 @section('content')
@@ -57,6 +57,95 @@
 
 <div class="promocion-shell">
 <div class="promocion-wrap">
+
+    {{-- VITRINA DE BANNERS PUBLICITARIOS Y CAMPAÑAS VIGENTES --}}
+    @php
+        $promoBanners = [
+            [
+                'desktop'   => asset('img/banners/ban-extra.jpeg') . '?v=1',
+                'mobile'    => asset('img/banners/banmovil-extra.jpeg') . '?v=1',
+                'alt'       => 'Captiva Híbrida — Manejar una híbrida no se explica, se siente. Agenda tu Test Drive en MSA Automotriz',
+                'tag'       => 'Chevrolet · Test Drive',
+                'titulo'    => 'Captiva Híbrida',
+                'subtitulo' => 'Agenda tu test drive y vive la experiencia híbrida en MSA Automotriz.',
+                'cta_text'  => 'Agendar Test Drive',
+                'cta_url'   => route('contacto', ['marca' => 'chevrolet', 'asunto' => 'Test Drive - Captiva Híbrida']),
+            ],
+            [
+                'desktop'   => asset('img/banners/ban-extra1.jpeg') . '?v=1',
+                'mobile'    => asset('img/banners/banmovil-extra1.jpeg') . '?v=1',
+                'alt'       => 'Chevrolet N400 Move — La van más vendida en el Perú por 10 años consecutivos',
+                'tag'       => 'Chevrolet · #1 en Ventas',
+                'titulo'    => 'N400 Move',
+                'subtitulo' => 'La van más vendida en el Perú por 10 años consecutivos.',
+                'cta_text'  => 'Cotizar N400 Move',
+                'cta_url'   => route('contacto', ['marca' => 'chevrolet', 'asunto' => 'Cotización - Chevrolet N400 Move']),
+            ],
+            [
+                'desktop'   => asset('img/banners/ban-extra2.jpeg') . '?v=1',
+                'mobile'    => asset('img/banners/banmovil-extra2.jpeg') . '?v=1',
+                'alt'       => 'Premium Experience Chevrolet × MSA Automotriz — Tahoe, Traverse, Suburban y Silverado',
+                'tag'       => 'Chevrolet · Gama Premium',
+                'titulo'    => 'Premium Experience',
+                'subtitulo' => 'Tahoe, Traverse, Suburban y Silverado con Welcome Pack, Test Drive, OnStar y mantenimiento gratis 3 años o 30,000 km.',
+                'cta_text'  => 'Solicitar información',
+                'cta_url'   => route('contacto', ['marca' => 'chevrolet', 'asunto' => 'Chevrolet Premium Experience']),
+            ],
+            [
+                'desktop'   => asset('img/banners/ban-extra3.jpeg') . '?v=1',
+                'mobile'    => asset('img/banners/banmovil-extra3.jpeg') . '?v=1',
+                'alt'       => 'Traverse Z71 — Una SUV de otro mundo con suspensión Off-Road, cámara 360° y neumáticos All Terrain',
+                'tag'       => 'Chevrolet · SUV Off-Road',
+                'titulo'    => 'Traverse Z71',
+                'subtitulo' => 'Suspensión Off-Road, cámara 360° y neumáticos All Terrain para llegar a cualquier destino.',
+                'cta_text'  => 'Cotizar Traverse Z71',
+                'cta_url'   => route('contacto', ['marca' => 'chevrolet', 'asunto' => 'Cotización - Chevrolet Traverse Z71']),
+            ],
+        ];
+    @endphp
+
+    @if(!empty($promoBanners))
+    <section class="promo-campaigns" aria-label="Campañas y promociones vigentes">
+        <div class="promo-campaigns__head">
+            <div>
+                <span class="promo-campaigns__eyebrow">Campañas Vigentes</span>
+                <h2 class="promo-campaigns__title">Promociones Destacadas del Mes</h2>
+            </div>
+            <span class="promo-campaigns__count">
+                {{ count($promoBanners) }} {{ count($promoBanners) === 1 ? 'campaña activa' : 'campañas activas' }}
+            </span>
+        </div>
+
+        <div class="promo-campaigns__grid">
+            @foreach($promoBanners as $idx => $campana)
+            <article class="promo-banner-card">
+                <div class="promo-banner-card__media">
+                    <img src="{{ $campana['mobile'] }}"
+                         alt="{{ $campana['alt'] }}"
+                         class="promo-banner-card__img"
+                         loading="{{ $idx < 3 ? 'eager' : 'lazy' }}"
+                         decoding="async">
+                </div>
+
+                <div class="promo-banner-card__bar">
+                    <div class="promo-banner-card__info">
+                        <span class="promo-banner-card__tag">{{ $campana['tag'] }}</span>
+                        <h3 class="promo-banner-card__title">{{ $campana['titulo'] }}</h3>
+                        <p class="promo-banner-card__sub">{{ $campana['subtitulo'] }}</p>
+                    </div>
+
+                    <div class="promo-banner-card__actions">
+                        <a href="{{ $campana['cta_url'] }}" class="promo-banner-btn promo-banner-btn--primary">
+                            <span>{{ $campana['cta_text'] }}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            @endforeach
+        </div>
+    </section>
+    @endif
 
     {{-- ALERTAS DE SESIÓN --}}
     @if(session('promocion_ok'))
