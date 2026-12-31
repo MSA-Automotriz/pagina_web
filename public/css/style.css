@@ -176,9 +176,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .site-header.navbar--scrolled {
-    background: rgba(10, 22, 40, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 22, 40, 0.98);
     box-shadow: 0 10px 30px rgba(7, 16, 30, 0.28);
 }
 
@@ -630,7 +628,8 @@ button, input, select, textarea { font-family: inherit; }
         left: auto;
         bottom: 0;
         width: min(78vw, 300px);
-        height: auto;
+        height: calc(100vh - 66px);
+        height: calc(100dvh - 66px);
         background: var(--bg-dark);
         border-left: 1px solid rgba(255, 255, 255, 0.1);
         border-top: 1px solid rgba(255, 255, 255, 0.08);
