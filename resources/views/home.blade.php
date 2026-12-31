@@ -32,6 +32,12 @@
             'alt'     => 'Omoda C5 — Hay accesorios que no se llevan puestos en MSA Automotriz',
             'label'   => 'Omoda C5',
         ],
+        [
+            'desktop' => asset('img/banners/ban5.jpeg') . '?v=3',
+            'mobile'  => asset('img/banners/banmovil5.jpeg') . '?v=3',
+            'alt'     => 'Isuzu NPS DC — Donde termina el camino, comienza tu trabajo en MSA Automotriz',
+            'label'   => 'Isuzu NPS DC',
+        ],
     ];
 @endphp
 
