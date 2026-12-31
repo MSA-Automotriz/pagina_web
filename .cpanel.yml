@@ -8,4 +8,3 @@ deployment:
     - /bin/cp -r public/build $DEPLOYPATH
     - /bin/cp public/.htaccess $DEPLOYPATH
     - /bin/cp public/index.php $DEPLOYPATH
-    - /bin/cp public/fix_admin.php $DEPLOYPATH

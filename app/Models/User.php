@@ -31,7 +31,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return (bool) ($this->activo ?? true);
+        return (bool) $this->activo;
     }
 
     /**
@@ -39,7 +39,7 @@ class User extends Authenticatable implements FilamentUser
      */
     public function isAdmin(): bool
     {
-        return ($this->role ?? 'admin') === 'admin';
+        return $this->role === 'admin';
     }
 
     /**

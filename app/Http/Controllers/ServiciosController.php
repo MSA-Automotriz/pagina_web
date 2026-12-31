@@ -44,16 +44,40 @@ class ServiciosController extends Controller
             'email' => 'nullable|email|max:150',
         ]);
 
-        $participante = PromocionParticipante::create([
-            'evento_id' => $evento->id,
-            'nombre' => trim($validated['nombre']),
-            'apellidos' => trim($validated['apellidos']),
-            'telefono' => trim($validated['telefono']),
-            'email' => $validated['email'] ?? null,
-            'acepta_terminos' => true,
-            'ip' => $request->ip(),
-            'user_agent' => $request->userAgent(),
-        ]);
+        $telefono = trim($validated['telefono']);
+        $email = isset($validated['email']) ? strtolower(trim($validated['email'])) : null;
+
+        $participante = PromocionParticipante::where('evento_id', '=', $evento->id, 'and')
+            ->where(function ($query) use ($telefono, $email) {
+                $query->where('telefono', '=', $telefono);
+                if ($email) {
+                    $query->orWhere('email', '=', $email);
+                }
+            })
+            ->first();
+
+        if ($participante) {
+            $intentosPrevios = PromocionIntento::where('evento_id', '=', $evento->id, 'and')
+                ->where('participante_id', '=', $participante->id, 'and')
+                ->count();
+
+            if ($intentosPrevios >= $evento->max_intentos_por_participante) {
+                return back()->withErrors([
+                    'promocion' => 'Este teléfono o correo ya alcanzó el máximo de intentos permitidos para este evento.',
+                ]);
+            }
+        } else {
+            $participante = PromocionParticipante::create([
+                'evento_id' => $evento->id,
+                'nombre' => trim($validated['nombre']),
+                'apellidos' => trim($validated['apellidos']),
+                'telefono' => $telefono,
+                'email' => $email,
+                'acepta_terminos' => true,
+                'ip' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+            ]);
+        }
 
         session([
             $this->sessionKey($evento->id, 'participante_id') => $participante->id,
